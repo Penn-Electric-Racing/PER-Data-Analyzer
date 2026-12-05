@@ -394,12 +394,15 @@
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x_by_series</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>NDArray</em><em>[</em><em>float64</em><em>]</em><em>]</em>) – Maps each curve’s legend name to its x values. Curves are drawn in dictionary order.</p></li>
-<li><p><strong>y_by_series</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>NDArray</em><em>[</em><em>float64</em><em>]</em><em>]</em>) – Maps each curve’s legend name to its y values. Must have the same keys as <code class="docutils literal notranslate"><span class="pre">x_by_series</span></code>, and each array the same length as the matching x array.</p></li>
+<li><p><strong>y_by_series</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>NDArray</em><em>[</em><em>float64</em><em>]</em><em>]</em>) – Maps each curve’s legend name to its y values. Must have the same keys as <code class="docutils literal notranslate"><span class="pre">x_by_series</span></code>, and each array the
+same length as the matching x array.</p></li>
 <li><p><strong>x_label</strong> (<em>str</em><em>, </em><em>optional</em>) – X-axis label. Default is <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code>.</p></li>
 <li><p><strong>y_label</strong> (<em>str</em><em>, </em><em>optional</em>) – Y-axis label. Default is <code class="docutils literal notranslate"><span class="pre">&quot;Y&quot;</span></code>.</p></li>
 <li><p><strong>title</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Title shown above the plot. Default is None (no title).</p></li>
-<li><p><strong>mode</strong> (<em>{&quot;lines&quot;</em><em>, </em><em>&quot;markers&quot;</em><em>, </em><em>&quot;lines+markers&quot;}</em><em>, </em><em>optional</em>) – Draw each curve as connected lines, as separate dots, or both. Use <code class="docutils literal notranslate"><span class="pre">&quot;markers&quot;</span></code> for noisy data where connecting lines would be misleading. Default is <code class="docutils literal notranslate"><span class="pre">&quot;lines&quot;</span></code>.</p></li>
-<li><p><strong>equal_aspect</strong> (<em>bool</em><em>, </em><em>optional</em>) – Lock the axes so one unit in x is drawn the same length as one unit in y. Use this for spatial data such as positions in metres, so shapes are not stretched. Default is False.</p></li>
+<li><p><strong>mode</strong> (<em>{&quot;lines&quot;</em><em>, </em><em>&quot;markers&quot;</em><em>, </em><em>&quot;lines+markers&quot;}</em><em>, </em><em>optional</em>) – Draw each curve as connected lines, as separate dots, or both. Use <code class="docutils literal notranslate"><span class="pre">&quot;markers&quot;</span></code> for noisy data where connecting
+lines would be misleading. Default is <code class="docutils literal notranslate"><span class="pre">&quot;lines&quot;</span></code>.</p></li>
+<li><p><strong>equal_aspect</strong> (<em>bool</em><em>, </em><em>optional</em>) – Lock the axes so one unit in x is drawn the same length as one unit in y. Use this for spatial data such as
+positions in metres, so shapes are not stretched. Default is False.</p></li>
 <li><p><strong>show_legend</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to show the legend listing each curve. Default is True.</p></li>
 <li><p><strong>log_x</strong> (<em>bool</em><em>, </em><em>optional</em>) – Use a logarithmic x-axis. Default is False (linear).</p></li>
 <li><p><strong>log_y</strong> (<em>bool</em><em>, </em><em>optional</em>) – Use a logarithmic y-axis. Default is False (linear).</p></li>
@@ -408,7 +411,8 @@
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Plotly figure with one trace per curve, named by its key. Change anything not exposed here (fonts, colors, marker size, …) with <code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>.</p>
+<dd class="field-even"><p>Plotly figure with one trace per curve, named by its key. Change anything not exposed here (fonts, colors,
+marker size, …) with <code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>go.Figure</p>

@@ -375,14 +375,18 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Count how many values of each series fall into fixed-width bins, and draw the counts as overlaid bar charts.</span>
 
-<span class="sd">    Every series is binned on the same grid, which spans the smallest to largest value across all series, so bars line up for comparison. Typical use: how many events of each kind happened in each time window. Bars are drawn in the order given, so put the largest (background) series first.</span>
+<span class="sd">    Every series is binned on the same grid, which spans the smallest to largest value across all series, so bars line</span>
+<span class="sd">    up for comparison. Typical use: how many events of each kind happened in each time window. Bars are drawn in the</span>
+<span class="sd">    order given, so put the largest (background) series first.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    values_by_series : dict[str, npt.NDArray[np.float64]]</span>
-<span class="sd">        Maps each series' legend name to the values to count, e.g. ``{"Errors": error_times_s, "Warnings": warning_times_s}``. Empty arrays are allowed and give all-zero bars.</span>
+<span class="sd">        Maps each series' legend name to the values to count, e.g. ``{"Errors": error_times_s, "Warnings":</span>
+<span class="sd">        warning_times_s}``. Empty arrays are allowed and give all-zero bars.</span>
 <span class="sd">    bin_width : float</span>
-<span class="sd">        Width of each bin (bar), in the same unit as the values, e.g. seconds. Smaller bins show finer detail but noisier counts.</span>
+<span class="sd">        Width of each bin (bar), in the same unit as the values, e.g. seconds. Smaller bins show finer detail but</span>
+<span class="sd">        noisier counts.</span>
 <span class="sd">    title : str | None, optional</span>
 <span class="sd">        Title shown above the plot. Default is None (no title).</span>
 <span class="sd">    x_label : str | None, optional</span>
@@ -401,7 +405,10 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure</span>
-<span class="sd">        Plotly figure with one bar trace per series, named by its key. Change anything not exposed here with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``. Style one series with ``fig.update_traces(marker_color="gray", opacity=0.4, selector=dict(name="Errors"))``. Returns an empty figure if every series is empty.</span>
+<span class="sd">        Plotly figure with one bar trace per series, named by its key. Change anything not exposed here with</span>
+<span class="sd">        ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``. Style one series with</span>
+<span class="sd">        ``fig.update_traces(marker_color="gray", opacity=0.4, selector=dict(name="Errors"))``. Returns an empty figure</span>
+<span class="sd">        if every series is empty.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -421,9 +428,7 @@
     <span class="n">bin_start</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">non_empty</span><span class="p">))</span>
     <span class="n">bin_end</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">non_empty</span><span class="p">))</span>
     <span class="n">n_bins</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">((</span><span class="n">bin_end</span> <span class="o">-</span> <span class="n">bin_start</span><span class="p">)</span> <span class="o">/</span> <span class="n">bin_width</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">bin_midpoints</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_bins</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">*</span> <span class="n">bin_width</span> <span class="o">+</span> <span class="n">bin_start</span> <span class="o">+</span> <span class="n">bin_width</span> <span class="o">*</span> <span class="mf">0.5</span>
-    <span class="p">)</span>
+    <span class="n">bin_midpoints</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_bins</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">*</span> <span class="n">bin_width</span> <span class="o">+</span> <span class="n">bin_start</span> <span class="o">+</span> <span class="n">bin_width</span> <span class="o">*</span> <span class="mf">0.5</span>
 
     <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">values_by_series</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -453,9 +458,7 @@
         <span class="n">margin</span><span class="o">=</span><span class="n">MARGIN</span><span class="p">,</span>
         <span class="n">plot_bgcolor</span><span class="o">=</span><span class="n">PLOT_BGCOLOR</span><span class="p">,</span>
         <span class="n">xaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">)),</span>
-        <span class="n">yaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
-            <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span> <span class="k">if</span> <span class="n">log_y</span> <span class="k">else</span> <span class="s2">"linear"</span>
-        <span class="p">),</span>
+        <span class="n">yaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span> <span class="k">if</span> <span class="n">log_y</span> <span class="k">else</span> <span class="s2">"linear"</span><span class="p">),</span>
         <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">)),</span>
     <span class="p">)</span>
 

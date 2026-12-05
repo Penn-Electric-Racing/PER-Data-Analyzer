@@ -389,8 +389,8 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.core_data_structures.semantic_embedding.build_semantic_index">
 <span class="sig-prename descclassname"><span class="pre">perda.core_data_structures.semantic_embedding.</span></span><span class="sig-name descname"><span class="pre">build_semantic_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_to_descript</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/core_data_structures/semantic_embedding.html#build_semantic_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.core_data_structures.semantic_embedding.build_semantic_index" title="Link to this definition">#</a></dt>
-<dd><p>Encode every variable description into a L2-normalized and FAISS inner-product index.
-Cosine similarity scores range [-1, 1].</p>
+<dd><p>Encode every variable description into a L2-normalized and FAISS inner-product index.</p>
+<p>Cosine similarity scores range [-1, 1].</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -468,8 +468,8 @@ has no vector for are skipped.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.core_data_structures.semantic_embedding.load_encoder">
 <span class="sig-prename descclassname"><span class="pre">perda.core_data_structures.semantic_embedding.</span></span><span class="sig-name descname"><span class="pre">load_encoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/core_data_structures/semantic_embedding.html#load_encoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.core_data_structures.semantic_embedding.load_encoder" title="Link to this definition">#</a></dt>
-<dd><p>Load a sentence-transformers model and return its bound encode callable. Cached so
-the model is loaded at most once per process and shared by every run.</p>
+<dd><p>Load a sentence-transformers model and return its bound encode callable.</p>
+<p>Cached so the model is loaded at most once per process and shared by every run.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>model_id</strong> (<em>str</em>) – HuggingFace identifier of the model to load.</p>

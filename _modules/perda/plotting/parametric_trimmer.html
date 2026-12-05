@@ -375,7 +375,8 @@
 <span class="sd">    &gt;&gt;&gt; from perda.plotting import plot_parametric_trimmer</span>
 <span class="sd">    &gt;&gt;&gt; pos_x, pos_y = aly.data["posX", "posY"]</span>
 <span class="sd">    &gt;&gt;&gt; widget = plot_parametric_trimmer(</span>
-<span class="sd">    ...     pos_x.value_np, pos_y.value_np, pos_x.timestamp_np, aly.data.timestamp_unit, x_label="X (m)", y_label="Y (m)"</span>
+<span class="sd">    ...     pos_x.value_np, pos_y.value_np, pos_x.timestamp_np, aly.data.timestamp_unit,</span>
+<span class="sd">    ...     x_label="X (m)", y_label="Y (m)",</span>
 <span class="sd">    ... )</span>
 <span class="sd">    &gt;&gt;&gt; display(widget)</span>
 <span class="sd">    """</span>
@@ -389,9 +390,7 @@
             <span class="sa">f</span><span class="s2">"timestamps has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">timestamps</span><span class="p">)</span><span class="si">}</span><span class="s2"> values but x and y have </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">; there must be one timestamp per point."</span>
         <span class="p">)</span>
 
-    <span class="n">elapsed_s</span> <span class="o">=</span> <span class="n">to_seconds</span><span class="p">(</span>
-        <span class="p">(</span><span class="n">timestamps</span> <span class="o">-</span> <span class="n">timestamps</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">timestamp_unit</span>
-    <span class="p">)</span>
+    <span class="n">elapsed_s</span> <span class="o">=</span> <span class="n">to_seconds</span><span class="p">((</span><span class="n">timestamps</span> <span class="o">-</span> <span class="n">timestamps</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">timestamp_unit</span><span class="p">)</span>
 
     <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">FigureWidget</span><span class="p">()</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span>

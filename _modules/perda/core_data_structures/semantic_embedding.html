@@ -320,8 +320,9 @@
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_encoder</span><span class="p">(</span><span class="n">model_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">NDArray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Load a sentence-transformers model and return its bound encode callable. Cached so</span>
-<span class="sd">    the model is loaded at most once per process and shared by every run.</span>
+<span class="sd">    Load a sentence-transformers model and return its bound encode callable.</span>
+
+<span class="sd">    Cached so the model is loaded at most once per process and shared by every run.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -329,7 +330,7 @@
 <span class="sd">        HuggingFace identifier of the model to load.</span>
 
 <span class="sd">    Raises</span>
-<span class="sd">    -------</span>
+<span class="sd">    ------</span>
 <span class="sd">    ImportError</span>
 <span class="sd">        When the ``semantic`` extra is absent, callers are expected to catch and fall back to keyword search.</span>
 <span class="sd">    """</span>
@@ -363,9 +364,7 @@
 
 <div class="viewcode-block" id="update_semantic_index">
 <a class="viewcode-back" href="../../../_autosummary/perda.core_data_structures.semantic_embedding.html#perda.core_data_structures.semantic_embedding.update_semantic_index">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">update_semantic_index</span><span class="p">(</span>
-    <span class="n">index</span><span class="p">:</span> <span class="n">VariableSemanticIndex</span><span class="p">,</span> <span class="n">id_to_descript</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_semantic_index</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="n">VariableSemanticIndex</span><span class="p">,</span> <span class="n">id_to_descript</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Embed and store the given descriptions in place, replacing any older vector per ID.</span>
 
@@ -423,16 +422,11 @@
     <span class="n">target_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span><span class="n">id_map</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
     <span class="n">target</span><span class="o">.</span><span class="n">faiss_index</span><span class="o">.</span><span class="n">remove_ids</span><span class="p">(</span><span class="n">faiss</span><span class="o">.</span><span class="n">IDSelectorBatch</span><span class="p">(</span><span class="n">target_ids</span><span class="p">))</span>
     <span class="n">target</span><span class="o">.</span><span class="n">faiss_index</span><span class="o">.</span><span class="n">add_with_ids</span><span class="p">(</span>
-        <span class="n">source</span><span class="o">.</span><span class="n">faiss_index</span><span class="o">.</span><span class="n">reconstruct_batch</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span><span class="n">id_map</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
-        <span class="p">),</span>
+        <span class="n">source</span><span class="o">.</span><span class="n">faiss_index</span><span class="o">.</span><span class="n">reconstruct_batch</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span><span class="n">id_map</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)),</span>
         <span class="n">target_ids</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">target</span><span class="o">.</span><span class="n">id_to_descript</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-        <span class="p">{</span>
-            <span class="n">target_id</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">id_to_descript</span><span class="p">[</span><span class="n">source_id</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span> <span class="ow">in</span> <span class="n">id_map</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-        <span class="p">}</span>
+        <span class="p">{</span><span class="n">target_id</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">id_to_descript</span><span class="p">[</span><span class="n">source_id</span><span class="p">]</span> <span class="k">for</span> <span class="n">source_id</span><span class="p">,</span> <span class="n">target_id</span> <span class="ow">in</span> <span class="n">id_map</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
     <span class="p">)</span></div>
 
 
@@ -442,9 +436,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">clone_semantic_index</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="n">VariableSemanticIndex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariableSemanticIndex</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Independent copy of a semantic index, so updating one never changes the other."""</span>
     <span class="n">clone</span> <span class="o">=</span> <span class="n">empty_semantic_index</span><span class="p">()</span>
-    <span class="n">copy_semantic_vectors</span><span class="p">(</span>
-        <span class="n">index</span><span class="p">,</span> <span class="n">clone</span><span class="p">,</span> <span class="p">{</span><span class="n">var_id</span><span class="p">:</span> <span class="n">var_id</span> <span class="k">for</span> <span class="n">var_id</span> <span class="ow">in</span> <span class="n">index</span><span class="o">.</span><span class="n">id_to_descript</span><span class="p">}</span>
-    <span class="p">)</span>
+    <span class="n">copy_semantic_vectors</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">clone</span><span class="p">,</span> <span class="p">{</span><span class="n">var_id</span><span class="p">:</span> <span class="n">var_id</span> <span class="k">for</span> <span class="n">var_id</span> <span class="ow">in</span> <span class="n">index</span><span class="o">.</span><span class="n">id_to_descript</span><span class="p">})</span>
     <span class="k">return</span> <span class="n">clone</span></div>
 
 
@@ -456,6 +448,7 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariableSemanticIndex</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Encode every variable description into a L2-normalized and FAISS inner-product index.</span>
+
 <span class="sd">    Cosine similarity scores range [-1, 1].</span>
 
 <span class="sd">    Parameters</span>
@@ -490,8 +483,7 @@
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">verbose</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Warning: semantic index unavailable (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">). "</span>
-                <span class="s2">"Falling back to keyword-only search."</span>
+                <span class="sa">f</span><span class="s2">"Warning: semantic index unavailable (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">). Falling back to keyword-only search."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 

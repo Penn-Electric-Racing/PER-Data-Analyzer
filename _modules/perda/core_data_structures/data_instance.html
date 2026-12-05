@@ -348,9 +348,7 @@
 
     <span class="n">timestamp_np</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Timestamps as a 1D NumPy array"</span><span class="p">)</span>
     <span class="n">value_np</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Values as a 1D NumPy array"</span><span class="p">)</span>
-    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Human-readable label for this variable"</span>
-    <span class="p">)</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Human-readable label for this variable"</span><span class="p">)</span>
     <span class="n">var_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Unique variable ID"</span><span class="p">)</span>
     <span class="n">cpp_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"C++ variable name"</span><span class="p">)</span>
 
@@ -359,9 +357,7 @@
     <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"timestamp_np"</span><span class="p">)</span>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">validate_timestamp</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Validate that timestamp array is 1-dimensional, positive, and strictly increasing.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Validate that timestamp array is 1-dimensional, positive, and strictly increasing."""</span>
         <span class="n">v</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"timestamp_np must be 1-dimensional array."</span><span class="p">)</span>
@@ -377,9 +373,7 @@
     <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"value_np"</span><span class="p">)</span>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">validate_value</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Validate that value array is 1-dimensional</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Validate that value array is 1-dimensional."""</span>
         <span class="n">v</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"value_np must be 1-dimensional array."</span><span class="p">)</span>
@@ -389,9 +383,7 @@
 <div class="viewcode-block" id="DataInstance.model_post_init">
 <a class="viewcode-back" href="../../../_autosummary/perda.core_data_structures.data_instance.html#perda.core_data_structures.data_instance.DataInstance.model_post_init">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">model_post_init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">__context</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Post-initialization validation that timestamp and value arrays have the same length.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Post-initialization validation that timestamp and value arrays have the same length."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp_np</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">value_np</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"timestamp_np and value_np must have the same length."</span><span class="p">)</span></div>
 
@@ -409,15 +401,11 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get number of data points in this DataInstance.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Get number of data points in this DataInstance."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestamp_np</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">DataInstance</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Add two DataInstances or add a scalar to a DataInstance.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Add two DataInstances or add a scalar to a DataInstance."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">DataInstance</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">apply_ufunc_left_join</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">other</span><span class="p">):</span>
@@ -430,9 +418,7 @@
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"add expects (DataInstance, DataInstance|scalar) in any order"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">DataInstance</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Subtract a DataInstance or scalar from this DataInstance.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Subtract a DataInstance or scalar from this DataInstance."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">DataInstance</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">apply_ufunc_left_join</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">subtract</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">other</span><span class="p">):</span>
@@ -445,9 +431,7 @@
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"sub expects (DataInstance, DataInstance|scalar)"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">DataInstance</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Multiply two DataInstances or multiply a DataInstance by a scalar.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Multiply two DataInstances or multiply a DataInstance by a scalar."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">DataInstance</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">apply_ufunc_left_join</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">other</span><span class="p">):</span>
@@ -460,9 +444,7 @@
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"mul expects (DataInstance, DataInstance|scalar)"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">DataInstance</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Divide this DataInstance by another DataInstance or scalar.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Divide this DataInstance by another DataInstance or scalar."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">DataInstance</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">apply_ufunc_left_join</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">true_divide</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">other</span><span class="p">):</span>
@@ -475,9 +457,7 @@
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"div expects (DataInstance, DataInstance|scalar)"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">DataInstance</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Raise this DataInstance to the power of another DataInstance or scalar.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Raise this DataInstance to the power of another DataInstance or scalar."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">DataInstance</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">apply_ufunc_left_join</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">other</span><span class="p">):</span>
@@ -490,9 +470,7 @@
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"pow_ expects (DataInstance, DataInstance|scalar)"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Negate all values in this DataInstance.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Negate all values in this DataInstance."""</span>
         <span class="k">return</span> <span class="n">DataInstance</span><span class="p">(</span>
             <span class="n">timestamp_np</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timestamp_np</span><span class="p">,</span>
             <span class="n">value_np</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">negative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value_np</span><span class="p">),</span>
@@ -672,9 +650,7 @@
     <span class="p">)</span>
 
     <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DataInstance</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">DataInstance</span><span class="p">(</span>
-            <span class="n">timestamp_np</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span> <span class="n">value_np</span><span class="o">=</span><span class="n">left_val</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">left</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">var_id</span><span class="o">=</span><span class="n">left</span><span class="o">.</span><span class="n">var_id</span>
-        <span class="p">),</span>
+        <span class="n">DataInstance</span><span class="p">(</span><span class="n">timestamp_np</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span> <span class="n">value_np</span><span class="o">=</span><span class="n">left_val</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">left</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">var_id</span><span class="o">=</span><span class="n">left</span><span class="o">.</span><span class="n">var_id</span><span class="p">),</span>
         <span class="n">DataInstance</span><span class="p">(</span>
             <span class="n">timestamp_np</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span>
             <span class="n">value_np</span><span class="o">=</span><span class="n">first_right_val</span><span class="p">,</span>
@@ -690,9 +666,7 @@
             <span class="n">target_f</span><span class="p">,</span> <span class="n">di</span><span class="o">.</span><span class="n">timestamp_np</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">di</span><span class="o">.</span><span class="n">value_np</span><span class="p">,</span> <span class="n">method</span>
         <span class="p">)</span>
         <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="n">DataInstance</span><span class="p">(</span>
-                <span class="n">timestamp_np</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span> <span class="n">value_np</span><span class="o">=</span><span class="n">vals</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">di</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">var_id</span><span class="o">=</span><span class="n">di</span><span class="o">.</span><span class="n">var_id</span>
-            <span class="p">)</span>
+            <span class="n">DataInstance</span><span class="p">(</span><span class="n">timestamp_np</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span> <span class="n">value_np</span><span class="o">=</span><span class="n">vals</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">di</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">var_id</span><span class="o">=</span><span class="n">di</span><span class="o">.</span><span class="n">var_id</span><span class="p">)</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">results</span><span class="p">)</span></div>
@@ -944,9 +918,7 @@
 <span class="sd">    &gt;&gt;&gt; from perda.core_data_structures import apply_ufunc_inner_join</span>
 <span class="sd">    &gt;&gt;&gt; larger = apply_ufunc_inner_join(a, b, np.maximum, tolerance=1_000)</span>
 <span class="sd">    """</span>
-    <span class="n">left_aligned</span><span class="p">,</span> <span class="n">right_aligned</span> <span class="o">=</span> <span class="n">inner_join_data_instances</span><span class="p">(</span>
-        <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span>
-    <span class="p">)</span>
+    <span class="n">left_aligned</span><span class="p">,</span> <span class="n">right_aligned</span> <span class="o">=</span> <span class="n">inner_join_data_instances</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">)</span>
     <span class="n">result_val</span> <span class="o">=</span> <span class="n">ufunc</span><span class="p">(</span><span class="n">left_aligned</span><span class="o">.</span><span class="n">value_np</span><span class="p">,</span> <span class="n">right_aligned</span><span class="o">.</span><span class="n">value_np</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">DataInstance</span><span class="p">(</span>

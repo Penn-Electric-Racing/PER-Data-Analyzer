@@ -395,20 +395,26 @@
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>frequencies</strong> (<em>Sequence</em><em>[</em><em>NDArray</em><em>[</em><em>float64</em><em>]</em><em>]</em>) – Frequency axis (Hz) for each series, e.g. the first output of <code class="docutils literal notranslate"><span class="pre">compute_fft</span></code>.</p></li>
 <li><p><strong>magnitudes</strong> (<em>Sequence</em><em>[</em><em>NDArray</em><em>[</em><em>float64</em><em>]</em><em>]</em>) – Magnitude array for each series, same length as the matching <code class="docutils literal notranslate"><span class="pre">frequencies</span></code> entry.</p></li>
-<li><p><strong>series_names</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Display name for each series. Used as subplot titles when <code class="docutils literal notranslate"><span class="pre">stacked=True</span></code> and as legend entries when <code class="docutils literal notranslate"><span class="pre">stacked=False</span></code>.</p></li>
+<li><p><strong>series_names</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Display name for each series. Used as subplot titles when <code class="docutils literal notranslate"><span class="pre">stacked=True</span></code> and as legend entries when
+<code class="docutils literal notranslate"><span class="pre">stacked=False</span></code>.</p></li>
 <li><p><strong>title</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Title shown above the whole figure. Default is None (no title).</p></li>
 <li><p><strong>x_label</strong> (<em>str</em><em>, </em><em>optional</em>) – X-axis label. Default is <code class="docutils literal notranslate"><span class="pre">&quot;Frequency</span> <span class="pre">(Hz)&quot;</span></code>.</p></li>
 <li><p><strong>y_label</strong> (<em>str</em><em>, </em><em>optional</em>) – Y-axis label. Default is <code class="docutils literal notranslate"><span class="pre">&quot;Magnitude&quot;</span></code>.</p></li>
-<li><p><strong>stacked</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, draw each series in its own subplot, stacked vertically with a shared frequency axis. If False, overlay all series on one plot. Default is True.</p></li>
+<li><p><strong>stacked</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, draw each series in its own subplot, stacked vertically with a shared frequency axis. If False, overlay
+all series on one plot. Default is True.</p></li>
 <li><p><strong>log_x</strong> (<em>bool</em><em>, </em><em>optional</em>) – Use a logarithmic frequency (x) axis. Default is True.</p></li>
 <li><p><strong>log_y</strong> (<em>bool</em><em>, </em><em>optional</em>) – Use a logarithmic magnitude (y) axis. Default is False (linear).</p></li>
 <li><p><strong>width</strong> (<em>int</em><em>, </em><em>optional</em>) – Figure width in pixels. Default is PLOT_WIDTH (1200).</p></li>
-<li><p><strong>height</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Figure height in pixels. Default is None, which gives SUBPLOT_HEIGHT (350) pixels per series when stacked, or PLOT_HEIGHT (700) when overlaid.</p></li>
-<li><p><strong>vertical_spacing</strong> (<em>float</em><em>, </em><em>optional</em>) – Gap between stacked subplots as a fraction of the figure height (0 to 1). Ignored when <code class="docutils literal notranslate"><span class="pre">stacked=False</span></code>. Default is SUBPLOT_VERTICAL_SPACING (0.12).</p></li>
+<li><p><strong>height</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Figure height in pixels. Default is None, which gives SUBPLOT_HEIGHT (350) pixels per series when stacked, or
+PLOT_HEIGHT (700) when overlaid.</p></li>
+<li><p><strong>vertical_spacing</strong> (<em>float</em><em>, </em><em>optional</em>) – Gap between stacked subplots as a fraction of the figure height (0 to 1). Ignored when <code class="docutils literal notranslate"><span class="pre">stacked=False</span></code>.
+Default is SUBPLOT_VERTICAL_SPACING (0.12).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Plotly figure. Change anything not exposed here (fonts, colors, margins, axis ranges, …) with <code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code>, <code class="docutils literal notranslate"><span class="pre">fig.update_xaxes</span></code>, <code class="docutils literal notranslate"><span class="pre">fig.update_yaxes</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>.</p>
+<dd class="field-even"><p>Plotly figure. Change anything not exposed here (fonts, colors, margins, axis ranges, …) with
+<code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code>, <code class="docutils literal notranslate"><span class="pre">fig.update_xaxes</span></code>, <code class="docutils literal notranslate"><span class="pre">fig.update_yaxes</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling
+<code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>go.Figure</p>

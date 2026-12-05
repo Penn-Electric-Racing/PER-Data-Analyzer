@@ -390,6 +390,7 @@
 <dt class="sig sig-object py" id="perda.analyzer.csv.ParsedData">
 <em class="property"><span class="pre">pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">perda.analyzer.csv.</span></span><span class="sig-name descname"><span class="pre">ParsedData</span></span><a class="reference internal" href="../_modules/perda/analyzer/csv.html#ParsedData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.analyzer.csv.ParsedData" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Raw per-variable timestamp and value chunks read from the CSV data section.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Config<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -449,6 +450,7 @@
 <dt class="sig sig-object py" id="perda.analyzer.csv.ParsedVariableLine">
 <em class="property"><span class="pre">pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">perda.analyzer.csv.</span></span><span class="sig-name descname"><span class="pre">ParsedVariableLine</span></span><a class="reference internal" href="../_modules/perda/analyzer/csv.html#ParsedVariableLine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.analyzer.csv.ParsedVariableLine" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>One variable declaration line from the CSV header.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Fields<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -482,6 +484,7 @@
 <dt class="sig sig-object py" id="perda.analyzer.csv.VariableMappings">
 <em class="property"><span class="pre">pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">perda.analyzer.csv.</span></span><span class="sig-name descname"><span class="pre">VariableMappings</span></span><a class="reference internal" href="../_modules/perda/analyzer/csv.html#VariableMappings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.analyzer.csv.VariableMappings" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Variable ID, name and description lookups parsed from the CSV header.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Fields<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -543,7 +546,8 @@
 <li><p><strong>ts_offset</strong> (<em>int</em><em>, </em><em>optional</em>) – Timestamp offset applied to all data points. Default is 0.</p></li>
 <li><p><strong>parsing_errors_limit</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum number of parsing errors before stopping. -1 for no limit. Default is 100.</p></li>
 <li><p><strong>verbose</strong> (<em>int</em><em>, </em><em>optional</em>) – Verbosity level. 0 for no output, 1 for basic output, 2 for detailed output. Default is 1.</p></li>
-<li><p><strong>build_search_index</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to vectorize variable descriptions for semantic search. Requires the <code class="docutils literal notranslate"><span class="pre">semantic</span></code> extra and adds noticeable time to parsing. Default is False.</p></li>
+<li><p><strong>build_search_index</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to vectorize variable descriptions for semantic search. Requires the <code class="docutils literal notranslate"><span class="pre">semantic</span></code> extra and adds
+noticeable time to parsing. Default is False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -554,7 +558,8 @@
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>The timestamp unit is auto-detected from the header suffix: “v2.0” means microseconds, anything else means milliseconds.</p>
+<p>The timestamp unit is auto-detected from the header suffix: “v2.0” means microseconds, anything else means
+milliseconds.</p>
 </dd></dl>
 
 <dl class="py function">

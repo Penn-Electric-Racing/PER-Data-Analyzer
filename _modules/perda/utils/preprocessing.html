@@ -580,9 +580,7 @@
         <span class="p">]</span>
         <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cols</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"WARNING: convert_wheelspeeds_to_m_per_s skipped — missing variables: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span>
-            <span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: convert_wheelspeeds_to_m_per_s skipped — missing variables: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">data</span>
 
         <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
@@ -681,20 +679,14 @@
         <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">CorrectMotorData</span><span class="p">(</span>
                 <span class="n">gear_ratio</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">gear_ratio</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gear_ratio</span><span class="p">),</span>
-                <span class="n">tire_radius_in</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span>
-                    <span class="n">tire_radius_in</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tire_radius_in</span>
-                <span class="p">),</span>
+                <span class="n">tire_radius_in</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">tire_radius_in</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tire_radius_in</span><span class="p">),</span>
                 <span class="n">motor_rpm</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">motor_rpm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">motor_rpm</span><span class="p">),</span>
-                <span class="n">motor_wheelspeed</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span>
-                    <span class="n">motor_wheelspeed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">motor_wheelspeed</span>
-                <span class="p">),</span>
+                <span class="n">motor_wheelspeed</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">motor_wheelspeed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">motor_wheelspeed</span><span class="p">),</span>
                 <span class="n">invert_rpm</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">invert_rpm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">invert_rpm</span><span class="p">),</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">motor_rpm</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"WARNING: correct_motor_data skipped — missing variable: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">motor_rpm</span><span class="si">}</span><span class="s2">"</span>
-            <span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: correct_motor_data skipped — missing variable: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">motor_rpm</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">data</span>
 
         <span class="n">di</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">motor_rpm</span><span class="p">]</span>
@@ -817,9 +809,7 @@
             <span class="k">return</span> <span class="n">CorrectSteeringAngle</span><span class="p">(</span>
                 <span class="n">calibration</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">calibration</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pts</span><span class="p">)),</span>
                 <span class="n">steering_raw</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">steering_raw</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">steering_raw</span><span class="p">),</span>
-                <span class="n">steering_angle</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span>
-                    <span class="n">steering_angle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">steering_angle</span>
-                <span class="p">),</span>
+                <span class="n">steering_angle</span><span class="o">=</span><span class="n">_keep_current_if_unset</span><span class="p">(</span><span class="n">steering_angle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">steering_angle</span><span class="p">),</span>
             <span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">steering_raw</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
@@ -830,9 +820,7 @@
 
         <span class="n">raw_di</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">steering_raw</span><span class="p">]</span>
         <span class="n">raw_volts</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw_di</span><span class="o">.</span><span class="n">value_np</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-        <span class="n">recomputed</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyval</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">raw_volts</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">float64</span>
-        <span class="p">)</span>
+        <span class="n">recomputed</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyval</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">raw_volts</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
         <span class="n">backup_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">steering_angle</span> <span class="o">+</span> <span class="s2">"_original"</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">steering_angle</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">and</span> <span class="n">backup_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>

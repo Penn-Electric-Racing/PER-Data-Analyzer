@@ -343,9 +343,7 @@
 <span class="sd">    """</span>
     <span class="n">s3_client</span><span class="p">,</span> <span class="n">bucket_name</span> <span class="o">=</span> <span class="n">_create_s3_client_via_data_server</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
 
-    <span class="n">temp_file</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>
-        <span class="n">suffix</span><span class="o">=</span><span class="s2">".csv"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"perda_"</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)</span>
+    <span class="n">temp_file</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".csv"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"perda_"</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">temp_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="n">local_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temp_file</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 

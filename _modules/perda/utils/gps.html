@@ -430,8 +430,9 @@
     <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_HEIGHT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Plot GPS tracks from multiple runs on a shared East/North frame in metres, using the median</span>
-<span class="sd">    of all points across all runs as the origin reference, and with outliers filtered out.</span>
+<span class="sd">    Plot GPS tracks from multiple runs on a shared East/North frame in metres, with outliers filtered out.</span>
+
+<span class="sd">    The origin is the median of all points across all runs.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -512,8 +513,9 @@
     <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_HEIGHT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Plot a log's GPS track on an interactive map background, with outliers filtered out. Additionally</span>
-<span class="sd">    applies a velocity threshold to show only the span of the log where the vehicle is moving, if velocity data is provided.</span>
+<span class="sd">    Plot a log's GPS track on an interactive map background, with outliers filtered out.</span>
+
+<span class="sd">    If velocity data is provided, only the span of the log where the vehicle is moving is shown.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -543,7 +545,9 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure | None</span>
-<span class="sd">        Plotly figure with a map background, or None if speed never exceeds ``vel_thresh`` or no points remain after filtering. Change anything not exposed here (line color, zoom, ...) with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
+<span class="sd">        Plotly figure with a map background, or None if speed never exceeds ``vel_thresh`` or no points remain after</span>
+<span class="sd">        filtering. Change anything not exposed here (line color, zoom, ...) with ``fig.update_layout`` or</span>
+<span class="sd">        ``fig.update_traces`` before calling ``fig.show()``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -571,9 +575,7 @@
         <span class="n">lat_trimmed</span> <span class="o">=</span> <span class="n">lat_aligned</span><span class="o">.</span><span class="n">value_np</span>
 
     <span class="c1"># Filter outliers</span>
-    <span class="n">cartesian_mask</span> <span class="o">=</span> <span class="n">filter_gps_cartesian</span><span class="p">(</span>
-        <span class="n">lat_trimmed</span><span class="p">,</span> <span class="n">lon_trimmed</span><span class="p">,</span> <span class="n">max_radius_m</span><span class="p">,</span> <span class="n">max_jump_m</span>
-    <span class="p">)</span>
+    <span class="n">cartesian_mask</span> <span class="o">=</span> <span class="n">filter_gps_cartesian</span><span class="p">(</span><span class="n">lat_trimmed</span><span class="p">,</span> <span class="n">lon_trimmed</span><span class="p">,</span> <span class="n">max_radius_m</span><span class="p">,</span> <span class="n">max_jump_m</span><span class="p">)</span>
     <span class="n">lat_filtered</span> <span class="o">=</span> <span class="n">lat_trimmed</span><span class="p">[</span><span class="n">cartesian_mask</span><span class="p">]</span>
     <span class="n">lon_filtered</span> <span class="o">=</span> <span class="n">lon_trimmed</span><span class="p">[</span><span class="n">cartesian_mask</span><span class="p">]</span>
 
@@ -603,6 +605,7 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">widgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Interactive GPS track plot in metres, colored by time, with a range slider for picking a time window of the log.</span>
+
 <span class="sd">    Latitude and longitude are projected to East/North metres around the track's median point.</span>
 
 <span class="sd">    Parameters</span>

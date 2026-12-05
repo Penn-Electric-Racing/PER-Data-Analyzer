@@ -349,7 +349,8 @@
 <span class="sd">    x_by_series : dict[str, NDArray[float64]]</span>
 <span class="sd">        Maps each curve's legend name to its x values. Curves are drawn in dictionary order.</span>
 <span class="sd">    y_by_series : dict[str, NDArray[float64]]</span>
-<span class="sd">        Maps each curve's legend name to its y values. Must have the same keys as ``x_by_series``, and each array the same length as the matching x array.</span>
+<span class="sd">        Maps each curve's legend name to its y values. Must have the same keys as ``x_by_series``, and each array the</span>
+<span class="sd">        same length as the matching x array.</span>
 <span class="sd">    x_label : str, optional</span>
 <span class="sd">        X-axis label. Default is ``"X"``.</span>
 <span class="sd">    y_label : str, optional</span>
@@ -357,9 +358,11 @@
 <span class="sd">    title : str | None, optional</span>
 <span class="sd">        Title shown above the plot. Default is None (no title).</span>
 <span class="sd">    mode : {"lines", "markers", "lines+markers"}, optional</span>
-<span class="sd">        Draw each curve as connected lines, as separate dots, or both. Use ``"markers"`` for noisy data where connecting lines would be misleading. Default is ``"lines"``.</span>
+<span class="sd">        Draw each curve as connected lines, as separate dots, or both. Use ``"markers"`` for noisy data where connecting</span>
+<span class="sd">        lines would be misleading. Default is ``"lines"``.</span>
 <span class="sd">    equal_aspect : bool, optional</span>
-<span class="sd">        Lock the axes so one unit in x is drawn the same length as one unit in y. Use this for spatial data such as positions in metres, so shapes are not stretched. Default is False.</span>
+<span class="sd">        Lock the axes so one unit in x is drawn the same length as one unit in y. Use this for spatial data such as</span>
+<span class="sd">        positions in metres, so shapes are not stretched. Default is False.</span>
 <span class="sd">    show_legend : bool, optional</span>
 <span class="sd">        Whether to show the legend listing each curve. Default is True.</span>
 <span class="sd">    log_x : bool, optional</span>
@@ -374,7 +377,8 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure</span>
-<span class="sd">        Plotly figure with one trace per curve, named by its key. Change anything not exposed here (fonts, colors, marker size, ...) with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
+<span class="sd">        Plotly figure with one trace per curve, named by its key. Change anything not exposed here (fonts, colors,</span>
+<span class="sd">        marker size, ...) with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -429,12 +433,8 @@
         <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span>
         <span class="n">margin</span><span class="o">=</span><span class="n">MARGIN</span><span class="p">,</span>
         <span class="n">plot_bgcolor</span><span class="o">=</span><span class="n">PLOT_BGCOLOR</span><span class="p">,</span>
-        <span class="n">xaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
-            <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span> <span class="k">if</span> <span class="n">log_x</span> <span class="k">else</span> <span class="s2">"linear"</span>
-        <span class="p">),</span>
-        <span class="n">yaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
-            <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span> <span class="k">if</span> <span class="n">log_y</span> <span class="k">else</span> <span class="s2">"linear"</span>
-        <span class="p">),</span>
+        <span class="n">xaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span> <span class="k">if</span> <span class="n">log_x</span> <span class="k">else</span> <span class="s2">"linear"</span><span class="p">),</span>
+        <span class="n">yaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">),</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span> <span class="k">if</span> <span class="n">log_y</span> <span class="k">else</span> <span class="s2">"linear"</span><span class="p">),</span>
         <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">FONT_SIZE_SMALL</span><span class="p">)),</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">equal_aspect</span><span class="p">:</span>

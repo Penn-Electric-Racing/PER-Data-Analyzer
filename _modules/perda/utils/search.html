@@ -325,9 +325,9 @@
 <div class="viewcode-block" id="SearchResult">
 <a class="viewcode-back" href="../../../_autosummary/perda.utils.search.html#perda.utils.search.SearchResult">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SearchResult</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-    <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">"1-based position in the result list (1 = best match)."</span>
-    <span class="p">)</span>
+<span class="w">    </span><span class="sd">"""One ranked match from a variable search."""</span>
+
+    <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"1-based position in the result list (1 = best match)."</span><span class="p">)</span>
     <span class="n">score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Relevance score (higher is better)."</span><span class="p">)</span>
     <span class="n">var_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Internal variable ID."</span><span class="p">)</span>
     <span class="n">cpp_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"C++ variable name used for data access."</span><span class="p">)</span>
@@ -468,9 +468,9 @@
 <span class="sd">    Scoring each term separately makes matching order-independent, so "front wheel</span>
 <span class="sd">    speed" still matches a variable stored as "wheel speeds front right".</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
-        <span class="n">fuzz</span><span class="o">.</span><span class="n">partial_ratio</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">normalized_text</span><span class="p">)</span> <span class="o">/</span> <span class="mf">100.0</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">query_terms</span>
-    <span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">query_terms</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fuzz</span><span class="o">.</span><span class="n">partial_ratio</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">normalized_text</span><span class="p">)</span> <span class="o">/</span> <span class="mf">100.0</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">query_terms</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span>
+        <span class="n">query_terms</span>
+    <span class="p">)</span></div>
 
 
 

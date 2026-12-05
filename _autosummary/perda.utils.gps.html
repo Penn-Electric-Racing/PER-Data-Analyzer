@@ -389,8 +389,8 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.utils.gps.create_representative_gps_image">
 <span class="sig-prename descclassname"><span class="pre">perda.utils.gps.</span></span><span class="sig-name descname"><span class="pre">create_representative_gps_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat_raw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon_raw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel_raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel_thresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_jump_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/utils/gps.html#create_representative_gps_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.utils.gps.create_representative_gps_image" title="Link to this definition">#</a></dt>
-<dd><p>Plot a log’s GPS track on an interactive map background, with outliers filtered out. Additionally
-applies a velocity threshold to show only the span of the log where the vehicle is moving, if velocity data is provided.</p>
+<dd><p>Plot a log’s GPS track on an interactive map background, with outliers filtered out.</p>
+<p>If velocity data is provided, only the span of the log where the vehicle is moving is shown.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -410,7 +410,9 @@ Use <code class="docutils literal notranslate"><span class="pre">float(&quot;inf
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Plotly figure with a map background, or None if speed never exceeds <code class="docutils literal notranslate"><span class="pre">vel_thresh</span></code> or no points remain after filtering. Change anything not exposed here (line color, zoom, …) with <code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>.</p>
+<dd class="field-even"><p>Plotly figure with a map background, or None if speed never exceeds <code class="docutils literal notranslate"><span class="pre">vel_thresh</span></code> or no points remain after
+filtering. Change anything not exposed here (line color, zoom, …) with <code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code> or
+<code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>go.Figure | None</p>
@@ -493,8 +495,8 @@ reference point along the East and North axes respectively.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.utils.gps.plot_gps_comparison">
 <span class="sig-prename descclassname"><span class="pre">perda.utils.gps.</span></span><span class="sig-name descname"><span class="pre">plot_gps_comparison</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_radius_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_jump_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/utils/gps.html#plot_gps_comparison"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.utils.gps.plot_gps_comparison" title="Link to this definition">#</a></dt>
-<dd><p>Plot GPS tracks from multiple runs on a shared East/North frame in metres, using the median
-of all points across all runs as the origin reference, and with outliers filtered out.</p>
+<dd><p>Plot GPS tracks from multiple runs on a shared East/North frame in metres, with outliers filtered out.</p>
+<p>The origin is the median of all points across all runs.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -530,8 +532,8 @@ with <code class="docutils literal notranslate"><span class="pre">fig.update_lay
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.utils.gps.plot_gps_trimmer">
 <span class="sig-prename descclassname"><span class="pre">perda.utils.gps.</span></span><span class="sig-name descname"><span class="pre">plot_gps_trimmer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp_unit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/utils/gps.html#plot_gps_trimmer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.utils.gps.plot_gps_trimmer" title="Link to this definition">#</a></dt>
-<dd><p>Interactive GPS track plot in metres, colored by time, with a range slider for picking a time window of the log.
-Latitude and longitude are projected to East/North metres around the track’s median point.</p>
+<dd><p>Interactive GPS track plot in metres, colored by time, with a range slider for picking a time window of the log.</p>
+<p>Latitude and longitude are projected to East/North metres around the track’s median point.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

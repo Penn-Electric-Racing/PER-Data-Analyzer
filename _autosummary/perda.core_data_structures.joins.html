@@ -389,8 +389,7 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.core_data_structures.joins.inner_join">
 <span class="sig-prename descclassname"><span class="pre">perda.core_data_structures.joins.</span></span><span class="sig-name descname"><span class="pre">inner_join</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left_ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right_ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right_val</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ResampleMethod.LINEAR</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/core_data_structures/joins.html#inner_join"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.core_data_structures.joins.inner_join" title="Link to this definition">#</a></dt>
-<dd><p>Inner join: keep only left timestamps that have a right timestamp within tolerance,
-then interpolate right values onto those timestamps.</p>
+<dd><p>Inner join: keep left timestamps with a right timestamp within tolerance, then interpolate onto them.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

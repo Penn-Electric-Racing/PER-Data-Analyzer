@@ -334,8 +334,9 @@
     <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_HEIGHT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Draw a path of latitude/longitude points on top of an interactive background map. The map is</span>
-<span class="sd">    automatically centered and zoomed to fit all points.</span>
+<span class="sd">    Draw a path of latitude/longitude points on top of an interactive background map.</span>
+
+<span class="sd">    The map is automatically centered and zoomed to fit all points.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -356,7 +357,9 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure</span>
-<span class="sd">        Plotly figure with a map background. Change anything not exposed here (line color, marker size, zoom, ...) with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``, e.g. ``fig.update_layout(map_zoom=16)``.</span>
+<span class="sd">        Plotly figure with a map background. Change anything not exposed here (line color, marker size, zoom, ...) with</span>
+<span class="sd">        ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``, e.g.</span>
+<span class="sd">        ``fig.update_layout(map_zoom=16)``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -369,9 +372,7 @@
 <span class="sd">    &gt;&gt;&gt; fig = plot_map_trace(lat_array, lon_array, title="Lap Track")</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lon</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"lat and lon have different lengths (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span>
-        <span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lat and lon have different lengths (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"lat and lon are empty."</span><span class="p">)</span>
 

@@ -351,7 +351,8 @@
 <span class="sd">    magnitudes : Sequence[NDArray[float64]]</span>
 <span class="sd">        Magnitude array for each series, same length as the matching ``frequencies`` entry.</span>
 <span class="sd">    series_names : Sequence[str]</span>
-<span class="sd">        Display name for each series. Used as subplot titles when ``stacked=True`` and as legend entries when ``stacked=False``.</span>
+<span class="sd">        Display name for each series. Used as subplot titles when ``stacked=True`` and as legend entries when</span>
+<span class="sd">        ``stacked=False``.</span>
 <span class="sd">    title : str | None, optional</span>
 <span class="sd">        Title shown above the whole figure. Default is None (no title).</span>
 <span class="sd">    x_label : str, optional</span>
@@ -359,7 +360,8 @@
 <span class="sd">    y_label : str, optional</span>
 <span class="sd">        Y-axis label. Default is ``"Magnitude"``.</span>
 <span class="sd">    stacked : bool, optional</span>
-<span class="sd">        If True, draw each series in its own subplot, stacked vertically with a shared frequency axis. If False, overlay all series on one plot. Default is True.</span>
+<span class="sd">        If True, draw each series in its own subplot, stacked vertically with a shared frequency axis. If False, overlay</span>
+<span class="sd">        all series on one plot. Default is True.</span>
 <span class="sd">    log_x : bool, optional</span>
 <span class="sd">        Use a logarithmic frequency (x) axis. Default is True.</span>
 <span class="sd">    log_y : bool, optional</span>
@@ -367,14 +369,18 @@
 <span class="sd">    width : int, optional</span>
 <span class="sd">        Figure width in pixels. Default is PLOT_WIDTH (1200).</span>
 <span class="sd">    height : int | None, optional</span>
-<span class="sd">        Figure height in pixels. Default is None, which gives SUBPLOT_HEIGHT (350) pixels per series when stacked, or PLOT_HEIGHT (700) when overlaid.</span>
+<span class="sd">        Figure height in pixels. Default is None, which gives SUBPLOT_HEIGHT (350) pixels per series when stacked, or</span>
+<span class="sd">        PLOT_HEIGHT (700) when overlaid.</span>
 <span class="sd">    vertical_spacing : float, optional</span>
-<span class="sd">        Gap between stacked subplots as a fraction of the figure height (0 to 1). Ignored when ``stacked=False``. Default is SUBPLOT_VERTICAL_SPACING (0.12).</span>
+<span class="sd">        Gap between stacked subplots as a fraction of the figure height (0 to 1). Ignored when ``stacked=False``.</span>
+<span class="sd">        Default is SUBPLOT_VERTICAL_SPACING (0.12).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure</span>
-<span class="sd">        Plotly figure. Change anything not exposed here (fonts, colors, margins, axis ranges, ...) with ``fig.update_layout``, ``fig.update_xaxes``, ``fig.update_yaxes`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
+<span class="sd">        Plotly figure. Change anything not exposed here (fonts, colors, margins, axis ranges, ...) with</span>
+<span class="sd">        ``fig.update_layout``, ``fig.update_xaxes``, ``fig.update_yaxes`` or ``fig.update_traces`` before calling</span>
+<span class="sd">        ``fig.show()``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -401,9 +407,7 @@
             <span class="n">vertical_spacing</span><span class="o">=</span><span class="n">vertical_spacing</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">xf</span><span class="p">,</span> <span class="n">yf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
-            <span class="nb">zip</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">magnitudes</span><span class="p">,</span> <span class="n">series_names</span><span class="p">),</span> <span class="mi">1</span>
-        <span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">xf</span><span class="p">,</span> <span class="n">yf</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">magnitudes</span><span class="p">,</span> <span class="n">series_names</span><span class="p">),</span> <span class="mi">1</span><span class="p">):</span>
             <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span>
                 <span class="n">go</span><span class="o">.</span><span class="n">Scattergl</span><span class="p">(</span>
                     <span class="n">x</span><span class="o">=</span><span class="n">xf</span><span class="p">,</span>

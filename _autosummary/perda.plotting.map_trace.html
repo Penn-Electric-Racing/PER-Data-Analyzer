@@ -389,8 +389,8 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="perda.plotting.map_trace.plot_map_trace">
 <span class="sig-prename descclassname"><span class="pre">perda.plotting.map_trace.</span></span><span class="sig-name descname"><span class="pre">plot_map_trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoom_padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/plotting/map_trace.html#plot_map_trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.plotting.map_trace.plot_map_trace" title="Link to this definition">#</a></dt>
-<dd><p>Draw a path of latitude/longitude points on top of an interactive background map. The map is
-automatically centered and zoomed to fit all points.</p>
+<dd><p>Draw a path of latitude/longitude points on top of an interactive background map.</p>
+<p>The map is automatically centered and zoomed to fit all points.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -404,7 +404,9 @@ Default is MAP_ZOOM_PADDING (0.4).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Plotly figure with a map background. Change anything not exposed here (line color, marker size, zoom, …) with <code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">fig.update_layout(map_zoom=16)</span></code>.</p>
+<dd class="field-even"><p>Plotly figure with a map background. Change anything not exposed here (line color, marker size, zoom, …) with
+<code class="docutils literal notranslate"><span class="pre">fig.update_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">fig.update_traces</span></code> before calling <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>, e.g.
+<code class="docutils literal notranslate"><span class="pre">fig.update_layout(map_zoom=16)</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>go.Figure</p>

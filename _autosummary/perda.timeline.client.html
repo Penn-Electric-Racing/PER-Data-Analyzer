@@ -390,6 +390,7 @@
 <dt class="sig sig-object py" id="perda.timeline.client.TimelineClient">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">perda.timeline.client.</span></span><span class="sig-name descname"><span class="pre">TimelineClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/timeline/client.html#TimelineClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.timeline.client.TimelineClient" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Read-only SQL client for the timeline server.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>password</strong> (<em>str</em><em> | </em><em>None</em>)</p>
@@ -398,8 +399,8 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.timeline.client.TimelineClient.find">
 <span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">above</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">below</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">month</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/timeline/client.html#TimelineClient.find"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.timeline.client.TimelineClient.find" title="Link to this definition">#</a></dt>
-<dd><p>Find sessions where a variable crossed a threshold.
-Answered entirely from the summary tier – no raw samples are read.</p>
+<dd><p>Find sessions where a variable crossed a threshold.</p>
+<p>Answered entirely from the summary tier – no raw samples are read.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -446,7 +447,8 @@ from a single log.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.timeline.client.TimelineClient.overview">
 <span class="sig-name descname"><span class="pre">overview</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/timeline/client.html#TimelineClient.overview"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.timeline.client.TimelineClient.overview" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Session count, minutes, rows and variables per test day.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></span></p>
 </dd>
@@ -477,7 +479,8 @@ from a single log.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.timeline.client.TimelineClient.sizes">
 <span class="sig-name descname"><span class="pre">sizes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/timeline/client.html#TimelineClient.sizes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.timeline.client.TimelineClient.sizes" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Disk usage of the timeline tables.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></span></p>
 </dd>
@@ -487,7 +490,8 @@ from a single log.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.timeline.client.TimelineClient.sql">
 <span class="sig-name descname"><span class="pre">sql</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/timeline/client.html#TimelineClient.sql"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.timeline.client.TimelineClient.sql" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Run a read-only SQL query and return at most <code class="docutils literal notranslate"><span class="pre">max_rows</span></code> rows.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></span></p>
 </dd>

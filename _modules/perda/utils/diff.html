@@ -482,7 +482,8 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Plot how many diff events of each kind happened in each time bucket.</span>
 
-<span class="sd">    Draws total datapoints present as a faint gray background bar, with base-only extras, incoming-only extras and value mismatches overlaid on top.</span>
+<span class="sd">    Draws total datapoints present as a faint gray background bar, with base-only extras, incoming-only extras and value</span>
+<span class="sd">    mismatches overlaid on top.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -506,7 +507,8 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure</span>
-<span class="sd">        Bucketed bar chart of diff counts over time. Customize further with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
+<span class="sd">        Bucketed bar chart of diff counts over time. Customize further with ``fig.update_layout`` or</span>
+<span class="sd">        ``fig.update_traces`` before calling ``fig.show()``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -587,7 +589,8 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    go.Figure</span>
-<span class="sd">        Bucketed bar chart of diff counts over time. Customize further with ``fig.update_layout`` before calling ``fig.show()``.</span>
+<span class="sd">        Bucketed bar chart of diff counts over time. Customize further with ``fig.update_layout`` before calling</span>
+<span class="sd">        ``fig.show()``.</span>
 <span class="sd">    """</span>
     <span class="n">base_cpp_name_to_id</span> <span class="o">=</span> <span class="n">rpi_data</span><span class="o">.</span><span class="n">cpp_name_to_id</span>
     <span class="n">base_id_to_instance</span> <span class="o">=</span> <span class="n">rpi_data</span><span class="o">.</span><span class="n">id_to_instance</span>
@@ -648,22 +651,18 @@
         <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">shared_cpp_name_to_instances</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="p">(</span><span class="n">rpi_di</span><span class="p">,</span> <span class="n">server_di</span><span class="p">)</span> <span class="ow">in</span> <span class="n">pbar</span><span class="p">:</span>
-        <span class="n">rpi_ts_s</span> <span class="o">=</span> <span class="n">to_seconds</span><span class="p">(</span>
-            <span class="n">rpi_di</span><span class="o">.</span><span class="n">timestamp_np</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">rpi_data</span><span class="o">.</span><span class="n">timestamp_unit</span>
-        <span class="p">)</span>
+        <span class="n">rpi_ts_s</span> <span class="o">=</span> <span class="n">to_seconds</span><span class="p">(</span><span class="n">rpi_di</span><span class="o">.</span><span class="n">timestamp_np</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">rpi_data</span><span class="o">.</span><span class="n">timestamp_unit</span><span class="p">)</span>
         <span class="n">server_ts_s</span> <span class="o">=</span> <span class="n">to_seconds</span><span class="p">(</span>
             <span class="n">server_di</span><span class="o">.</span><span class="n">timestamp_np</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">server_data</span><span class="o">.</span><span class="n">timestamp_unit</span>
         <span class="p">)</span>
-        <span class="n">rpi_extra_ts</span><span class="p">,</span> <span class="n">server_extra_ts</span><span class="p">,</span> <span class="n">var_diff_ts</span><span class="p">,</span> <span class="n">var_matched_ts</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">_get_diff_timestamps</span><span class="p">(</span>
-                <span class="n">rpi_ts_s</span><span class="p">,</span>
-                <span class="n">rpi_di</span><span class="o">.</span><span class="n">value_np</span><span class="p">,</span>
-                <span class="n">server_ts_s</span><span class="p">,</span>
-                <span class="n">server_di</span><span class="o">.</span><span class="n">value_np</span><span class="p">,</span>
-                <span class="n">timestamp_tolerance_s</span><span class="o">=</span><span class="n">timestamp_tolerance_s</span><span class="p">,</span>
-                <span class="n">diff_rtol</span><span class="o">=</span><span class="n">diff_rtol</span><span class="p">,</span>
-                <span class="n">diff_atol</span><span class="o">=</span><span class="n">diff_atol</span><span class="p">,</span>
-            <span class="p">)</span>
+        <span class="n">rpi_extra_ts</span><span class="p">,</span> <span class="n">server_extra_ts</span><span class="p">,</span> <span class="n">var_diff_ts</span><span class="p">,</span> <span class="n">var_matched_ts</span> <span class="o">=</span> <span class="n">_get_diff_timestamps</span><span class="p">(</span>
+            <span class="n">rpi_ts_s</span><span class="p">,</span>
+            <span class="n">rpi_di</span><span class="o">.</span><span class="n">value_np</span><span class="p">,</span>
+            <span class="n">server_ts_s</span><span class="p">,</span>
+            <span class="n">server_di</span><span class="o">.</span><span class="n">value_np</span><span class="p">,</span>
+            <span class="n">timestamp_tolerance_s</span><span class="o">=</span><span class="n">timestamp_tolerance_s</span><span class="p">,</span>
+            <span class="n">diff_rtol</span><span class="o">=</span><span class="n">diff_rtol</span><span class="p">,</span>
+            <span class="n">diff_atol</span><span class="o">=</span><span class="n">diff_atol</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">rpi_extra_ts_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rpi_extra_ts</span><span class="p">)</span>
         <span class="n">server_extra_ts_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">server_extra_ts</span><span class="p">)</span>
@@ -681,22 +680,16 @@
     <span class="n">pbar</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="n">rpi_extra_all</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">rpi_extra_ts_list</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">rpi_extra_ts_list</span>
-        <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">rpi_extra_ts_list</span><span class="p">)</span> <span class="k">if</span> <span class="n">rpi_extra_ts_list</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">server_extra_all</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">server_extra_ts_list</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">server_extra_ts_list</span>
         <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">diff_all</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">diff_ts_list</span><span class="p">)</span> <span class="k">if</span> <span class="n">diff_ts_list</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-    <span class="p">)</span>
+    <span class="n">diff_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">diff_ts_list</span><span class="p">)</span> <span class="k">if</span> <span class="n">diff_ts_list</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
     <span class="n">total_present_all</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
-            <span class="n">rpi_extra_ts_list</span> <span class="o">+</span> <span class="n">server_extra_ts_list</span> <span class="o">+</span> <span class="n">matched_ts_list</span> <span class="o">+</span> <span class="n">diff_ts_list</span>
-        <span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">rpi_extra_ts_list</span> <span class="o">+</span> <span class="n">server_extra_ts_list</span> <span class="o">+</span> <span class="n">matched_ts_list</span> <span class="o">+</span> <span class="n">diff_ts_list</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">rpi_extra_ts_list</span> <span class="o">+</span> <span class="n">server_extra_ts_list</span> <span class="o">+</span> <span class="n">matched_ts_list</span> <span class="o">+</span> <span class="n">diff_ts_list</span><span class="p">)</span>
         <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
     <span class="p">)</span>

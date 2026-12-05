@@ -446,8 +446,7 @@
     <span class="n">method</span><span class="p">:</span> <span class="n">ResampleMethod</span> <span class="o">=</span> <span class="n">ResampleMethod</span><span class="o">.</span><span class="n">LINEAR</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Inner join: keep only left timestamps that have a right timestamp within tolerance,</span>
-<span class="sd">    then interpolate right values onto those timestamps.</span>
+<span class="sd">    Inner join: keep left timestamps with a right timestamp within tolerance, then interpolate onto them.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -486,9 +485,7 @@
     <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">right_ts</span><span class="p">,</span> <span class="n">left_ts</span><span class="p">)</span>
     <span class="n">idx_hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">right_ts</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">idx_lo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">right_ts</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">min_dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">left_ts</span> <span class="o">-</span> <span class="n">right_ts</span><span class="p">[</span><span class="n">idx_lo</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">left_ts</span> <span class="o">-</span> <span class="n">right_ts</span><span class="p">[</span><span class="n">idx_hi</span><span class="p">])</span>
-    <span class="p">)</span>
+    <span class="n">min_dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">left_ts</span> <span class="o">-</span> <span class="n">right_ts</span><span class="p">[</span><span class="n">idx_lo</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">left_ts</span> <span class="o">-</span> <span class="n">right_ts</span><span class="p">[</span><span class="n">idx_hi</span><span class="p">]))</span>
 
     <span class="n">keep</span> <span class="o">=</span> <span class="n">min_dist</span> <span class="o">&lt;=</span> <span class="n">tolerance</span>
     <span class="n">timestamps</span> <span class="o">=</span> <span class="n">left_ts</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>

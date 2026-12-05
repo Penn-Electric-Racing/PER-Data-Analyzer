@@ -342,6 +342,8 @@
 <div class="viewcode-block" id="ParsedVariableLine">
 <a class="viewcode-back" href="../../../_autosummary/perda.analyzer.csv.html#perda.analyzer.csv.ParsedVariableLine">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ParsedVariableLine</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One variable declaration line from the CSV header."""</span>
+
     <span class="n">cpp_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"C++ name of the variable"</span><span class="p">)</span>
     <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Human readable description of the variable"</span><span class="p">)</span>
     <span class="n">var_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Numeric ID the data rows refer to"</span><span class="p">)</span></div>
@@ -351,21 +353,21 @@
 <div class="viewcode-block" id="VariableMappings">
 <a class="viewcode-back" href="../../../_autosummary/perda.analyzer.csv.html#perda.analyzer.csv.VariableMappings">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">VariableMappings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-    <span class="n">id_to_cpp_name</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">"Mapping from variable ID to variable name"</span>
-    <span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Variable ID, name and description lookups parsed from the CSV header."""</span>
+
+    <span class="n">id_to_cpp_name</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Mapping from variable ID to variable name"</span><span class="p">)</span>
     <span class="n">id_to_descript</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="n">description</span><span class="o">=</span><span class="s2">"Mapping from variable ID to variable description"</span>
     <span class="p">)</span>
-    <span class="n">skip_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">"Number of leading rows before the numeric data section"</span>
-    <span class="p">)</span></div>
+    <span class="n">skip_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Number of leading rows before the numeric data section"</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="ParsedData">
 <a class="viewcode-back" href="../../../_autosummary/perda.analyzer.csv.html#perda.analyzer.csv.ParsedData">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ParsedData</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raw per-variable timestamp and value chunks read from the CSV data section."""</span>
+
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">arbitrary_types_allowed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="n">timestamp_chunks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -437,9 +439,7 @@
 
 <div class="viewcode-block" id="parse_variable_id_mappings">
 <a class="viewcode-back" href="../../../_autosummary/perda.analyzer.csv.html#perda.analyzer.csv.parse_variable_id_mappings">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_variable_id_mappings</span><span class="p">(</span>
-    <span class="n">file_handle</span><span class="p">:</span> <span class="n">TextIO</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariableMappings</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_variable_id_mappings</span><span class="p">(</span><span class="n">file_handle</span><span class="p">:</span> <span class="n">TextIO</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariableMappings</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read the variable ID and name mapping lines that follow the file header.</span>
 
@@ -616,9 +616,9 @@
         <span class="k">if</span> <span class="n">valid_df</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
             <span class="k">continue</span>
 
-        <span class="n">valid_df</span> <span class="o">=</span> <span class="n">valid_df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
-            <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">)</span> <span class="o">+</span> <span class="n">ts_offset</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">)</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">sort</span><span class="p">([</span><span class="s2">"var_id"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">])</span>
+        <span class="n">valid_df</span> <span class="o">=</span> <span class="n">valid_df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">((</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">)</span> <span class="o">+</span> <span class="n">ts_offset</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">))</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">"var_id"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">]</span>
+        <span class="p">)</span>
         <span class="n">timestamps</span> <span class="o">=</span> <span class="n">valid_df</span><span class="p">[</span><span class="s2">"timestamp"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
         <span class="n">values</span> <span class="o">=</span> <span class="n">valid_df</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 
@@ -626,9 +626,7 @@
         <span class="n">block_start_times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">timestamps</span><span class="o">.</span><span class="n">min</span><span class="p">()))</span>
         <span class="n">block_end_times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">timestamps</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
 
-        <span class="n">slice_map</span> <span class="o">=</span> <span class="n">_find_start_end_indices_for_each_unique_value</span><span class="p">(</span>
-            <span class="n">valid_df</span><span class="p">[</span><span class="s2">"var_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-        <span class="p">)</span>
+        <span class="n">slice_map</span> <span class="o">=</span> <span class="n">_find_start_end_indices_for_each_unique_value</span><span class="p">(</span><span class="n">valid_df</span><span class="p">[</span><span class="s2">"var_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
         <span class="k">for</span> <span class="n">var_id</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="ow">in</span> <span class="n">slice_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">timestamp_chunks</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">var_id</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">timestamps</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
             <span class="n">value_chunks</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">var_id</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
@@ -734,7 +732,8 @@
 <span class="sd">    verbose : int, optional</span>
 <span class="sd">        Verbosity level. 0 for no output, 1 for basic output, 2 for detailed output. Default is 1.</span>
 <span class="sd">    build_search_index : bool, optional</span>
-<span class="sd">        Whether to vectorize variable descriptions for semantic search. Requires the ``semantic`` extra and adds noticeable time to parsing. Default is False.</span>
+<span class="sd">        Whether to vectorize variable descriptions for semantic search. Requires the ``semantic`` extra and adds</span>
+<span class="sd">        noticeable time to parsing. Default is False.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -743,7 +742,8 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The timestamp unit is auto-detected from the header suffix: "v2.0" means microseconds, anything else means milliseconds.</span>
+<span class="sd">    The timestamp unit is auto-detected from the header suffix: "v2.0" means microseconds, anything else means</span>
+<span class="sd">    milliseconds.</span>
 <span class="sd">    """</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">header_line</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
@@ -782,9 +782,7 @@
 
     <span class="k">return</span> <span class="n">SingleRunData</span><span class="p">(</span>
         <span class="n">id_to_instance</span><span class="o">=</span><span class="n">id_to_instance</span><span class="p">,</span>
-        <span class="n">cpp_name_to_id</span><span class="o">=</span><span class="p">{</span>
-            <span class="n">cpp_name</span><span class="p">:</span> <span class="n">var_id</span> <span class="k">for</span> <span class="n">var_id</span><span class="p">,</span> <span class="n">cpp_name</span> <span class="ow">in</span> <span class="n">mappings</span><span class="o">.</span><span class="n">id_to_cpp_name</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-        <span class="p">},</span>
+        <span class="n">cpp_name_to_id</span><span class="o">=</span><span class="p">{</span><span class="n">cpp_name</span><span class="p">:</span> <span class="n">var_id</span> <span class="k">for</span> <span class="n">var_id</span><span class="p">,</span> <span class="n">cpp_name</span> <span class="ow">in</span> <span class="n">mappings</span><span class="o">.</span><span class="n">id_to_cpp_name</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
         <span class="n">id_to_cpp_name</span><span class="o">=</span><span class="n">mappings</span><span class="o">.</span><span class="n">id_to_cpp_name</span><span class="p">,</span>
         <span class="n">id_to_descript</span><span class="o">=</span><span class="n">mappings</span><span class="o">.</span><span class="n">id_to_descript</span><span class="p">,</span>
         <span class="n">creation_time</span><span class="o">=</span><span class="n">creation_time</span><span class="p">,</span>

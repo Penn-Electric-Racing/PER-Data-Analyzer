@@ -330,10 +330,7 @@
 <div class="viewcode-block" id="LiveAnalyzer">
 <a class="viewcode-back" href="../../../_autosummary/perda.live.live_analyzer.html#perda.live.LiveAnalyzer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LiveAnalyzer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Live data analyzer that pulls time-series data from the CDP IPC server</span>
-<span class="sd">    and exposes a plotting interface analogous to ``Analyzer``.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Live data analyzer that pulls time-series data from the CDP IPC server, with an ``Analyzer``-like plot API."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">range_timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_host</span> <span class="o">=</span> <span class="n">host</span>
@@ -353,6 +350,7 @@
         <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_TIMEOUT</span><span class="p">,</span>
         <span class="n">range_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_RANGE_TIMEOUT</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"LiveAnalyzer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Connect to a CDP server running on this machine."""</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">range_timeout</span><span class="p">)</span></div>
 
 
@@ -365,6 +363,7 @@
         <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_TIMEOUT</span><span class="p">,</span>
         <span class="n">range_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_RANGE_TIMEOUT</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"LiveAnalyzer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Connect to the Penn Electric Racing dataserver."""</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">_DATASERVER_HOST</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">range_timeout</span><span class="p">)</span></div>
 
 
@@ -378,6 +377,7 @@
         <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_TIMEOUT</span><span class="p">,</span>
         <span class="n">range_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_RANGE_TIMEOUT</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"LiveAnalyzer"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Connect to a CDP server at the given host."""</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">range_timeout</span><span class="p">)</span></div>
 
 
@@ -394,6 +394,7 @@
 <div class="viewcode-block" id="LiveAnalyzer.is_connected">
 <a class="viewcode-back" href="../../../_autosummary/perda.live.live_analyzer.html#perda.live.LiveAnalyzer.is_connected">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_connected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">refresh</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the server is reachable, re-checking it first if ``refresh`` is True."""</span>
         <span class="k">if</span> <span class="n">refresh</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">():</span>
@@ -406,6 +407,7 @@
 <div class="viewcode-block" id="LiveAnalyzer.ensure_connected">
 <a class="viewcode-back" href="../../../_autosummary/perda.live.live_analyzer.html#perda.live.LiveAnalyzer.ensure_connected">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ensure_connected</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Raise CDPException if the server is unreachable."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_connected</span><span class="p">(</span><span class="n">refresh</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">CDPException</span><span class="p">(</span><span class="s2">"Lost connection to CDP server"</span><span class="p">)</span></div>
 
@@ -417,6 +419,7 @@
         <span class="n">var</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_secs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_DEFAULT_TIME_SECS</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fetch the last ``time_secs`` seconds of a variable."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ensure_connected</span><span class="p">()</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">get_range</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="n">time_secs</span><span class="p">)</span></div>
@@ -429,6 +432,7 @@
         <span class="n">access_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">value_type</span><span class="p">:</span> <span class="n">ValueType</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Read the current value of a variable."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ensure_connected</span><span class="p">()</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">access_string</span><span class="p">,</span> <span class="n">value_type</span><span class="p">)</span></div>
@@ -442,6 +446,7 @@
         <span class="n">value</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
         <span class="n">value_type</span><span class="p">:</span> <span class="n">ValueType</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write a value to a variable."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ensure_connected</span><span class="p">()</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
             <span class="n">client</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">access_string</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">value_type</span><span class="p">)</span></div>
@@ -463,6 +468,7 @@
         <span class="n">width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_WIDTH</span><span class="p">,</span>
         <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_HEIGHT</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Plot recent data for ``var_1``, with ``var_2`` on an optional right y-axis."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ensure_connected</span><span class="p">()</span>
 
         <span class="n">left_dis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalize_input</span><span class="p">(</span><span class="n">var_1</span><span class="p">,</span> <span class="n">time_secs</span><span class="p">)</span>
@@ -495,6 +501,7 @@
         <span class="n">width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_WIDTH</span><span class="p">,</span>
         <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PLOT_HEIGHT</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Plot sampling-frequency diagnostics for recent data of a variable."""</span>
         <span class="n">di</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="n">time_secs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">_analyze_frequency</span><span class="p">(</span>
             <span class="n">di</span><span class="p">,</span>

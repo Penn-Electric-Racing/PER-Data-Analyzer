@@ -387,9 +387,7 @@
 <span class="sd">        str</span>
 <span class="sd">            One line per run, preceded by a count.</span>
 <span class="sd">        """</span>
-        <span class="n">listing</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">run</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">run</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_runs_by_date</span><span class="p">)</span>
-        <span class="p">)</span>
+        <span class="n">listing</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">run</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">run</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_runs_by_date</span><span class="p">))</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"RunCollection with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2"> run(s):</span><span class="se">\n</span><span class="si">{</span><span class="n">listing</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -585,7 +583,8 @@
 <span class="sd">        vars : str | Sequence[str]</span>
 <span class="sd">            C++ name of the variable to compare, or a list of names for one subplot each, top to bottom.</span>
 <span class="sd">        max_points : int | None, optional</span>
-<span class="sd">            Maximum number of points drawn per run. Longer signals are evenly downsampled (every Nth point), which speeds up rendering. Default is None (draw every point).</span>
+<span class="sd">            Maximum number of points drawn per run. Longer signals are evenly downsampled (every Nth point), which</span>
+<span class="sd">            speeds up rendering. Default is None (draw every point).</span>
 <span class="sd">        log_x : bool, optional</span>
 <span class="sd">            Use a logarithmic time (x) axis. Default is False (linear).</span>
 <span class="sd">        log_y : bool, optional</span>
@@ -593,14 +592,17 @@
 <span class="sd">        width : int, optional</span>
 <span class="sd">            Figure width in pixels. Default is PLOT_WIDTH (1200).</span>
 <span class="sd">        height : int | None, optional</span>
-<span class="sd">            Figure height in pixels. Default is None, which gives PLOT_HEIGHT for one subplot and SUBPLOT_HEIGHT per subplot otherwise.</span>
+<span class="sd">            Figure height in pixels. Default is None, which gives PLOT_HEIGHT for one subplot and SUBPLOT_HEIGHT per</span>
+<span class="sd">            subplot otherwise.</span>
 <span class="sd">        vertical_spacing : float, optional</span>
-<span class="sd">            Gap between subplots as a fraction of the figure height (0 to 1). Default is SUBPLOT_VERTICAL_SPACING (0.12).</span>
+<span class="sd">            Gap between subplots as a fraction of the figure height (0 to 1). Default is SUBPLOT_VERTICAL_SPACING</span>
+<span class="sd">            (0.12).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        go.Figure</span>
-<span class="sd">            Plotly figure with one trace per run and variable. Change anything not exposed here (fonts, colors, ...) with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
+<span class="sd">            Plotly figure with one trace per run and variable. Change anything not exposed here (fonts, colors, ...)</span>
+<span class="sd">            with ``fig.update_layout`` or ``fig.update_traces`` before calling ``fig.show()``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -659,9 +661,7 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_shift_to_run_start</span><span class="p">(</span>
-    <span class="n">run</span><span class="p">:</span> <span class="n">RunMetadata</span><span class="p">,</span> <span class="n">analyzer</span><span class="p">:</span> <span class="n">Analyzer</span><span class="p">,</span> <span class="n">cpp_name</span><span class="p">:</span> <span class="nb">str</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_shift_to_run_start</span><span class="p">(</span><span class="n">run</span><span class="p">:</span> <span class="n">RunMetadata</span><span class="p">,</span> <span class="n">analyzer</span><span class="p">:</span> <span class="n">Analyzer</span><span class="p">,</span> <span class="n">cpp_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataInstance</span><span class="p">:</span>
     <span class="n">di</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">cpp_name</span><span class="p">]</span>
     <span class="n">relative_timestamps</span> <span class="o">=</span> <span class="n">di</span><span class="o">.</span><span class="n">timestamp_np</span> <span class="o">-</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">data_start_time</span>
     <span class="k">return</span> <span class="n">DataInstance</span><span class="p">(</span>

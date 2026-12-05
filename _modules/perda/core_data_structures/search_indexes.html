@@ -380,9 +380,7 @@
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">VariableKeywordIndex</span><span class="p">(</span>
         <span class="n">id_to_normalized_text</span><span class="o">=</span><span class="p">{</span>
-            <span class="n">var_id</span><span class="p">:</span> <span class="n">normalize_search_text</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cpp_name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">id_to_descript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_id</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-            <span class="p">)</span>
+            <span class="n">var_id</span><span class="p">:</span> <span class="n">normalize_search_text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cpp_name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">id_to_descript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_id</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">var_id</span><span class="p">,</span> <span class="n">cpp_name</span> <span class="ow">in</span> <span class="n">id_to_cpp_name</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
         <span class="p">}</span>
     <span class="p">)</span></div>

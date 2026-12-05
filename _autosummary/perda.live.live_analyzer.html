@@ -390,8 +390,7 @@
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">perda.live.live_analyzer.</span></span><span class="sig-name descname"><span class="pre">LiveAnalyzer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Live data analyzer that pulls time-series data from the CDP IPC server
-and exposes a plotting interface analogous to <code class="docutils literal notranslate"><span class="pre">Analyzer</span></code>.</p>
+<p>Live data analyzer that pulls time-series data from the CDP IPC server, with an <code class="docutils literal notranslate"><span class="pre">Analyzer</span></code>-like plot API.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -405,7 +404,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.analyze_frequency">
 <span class="sig-name descname"><span class="pre">analyze_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_secs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_frequency_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap_threshold_multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">histogram_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.analyze_frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.analyze_frequency" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Plot sampling-frequency diagnostics for recent data of a variable.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></span></p>
 </dd>
@@ -426,7 +426,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.dataserver">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dataserver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.dataserver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.dataserver" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Connect to the Penn Electric Racing dataserver.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#perda.live.live_analyzer.LiveAnalyzer" title="perda.live.live_analyzer.LiveAnalyzer"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveAnalyzer</span></code></a></span></p>
 </dd>
@@ -443,7 +444,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.ensure_connected">
 <span class="sig-name descname"><span class="pre">ensure_connected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.ensure_connected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.ensure_connected" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Raise CDPException if the server is unreachable.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
 </dd>
@@ -453,7 +455,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.fetch">
 <span class="sig-name descname"><span class="pre">fetch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_secs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.fetch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.fetch" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Fetch the last <code class="docutils literal notranslate"><span class="pre">time_secs</span></code> seconds of a variable.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="perda.core_data_structures.data_instance.html#perda.core_data_structures.data_instance.DataInstance" title="perda.core_data_structures.data_instance.DataInstance"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataInstance</span></code></a></span></p>
 </dd>
@@ -469,7 +472,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.get">
 <span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">access_string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.get" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Read the current value of a variable.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span></p>
 </dd>
@@ -485,7 +489,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.is_connected">
 <span class="sig-name descname"><span class="pre">is_connected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">refresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.is_connected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.is_connected" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Whether the server is reachable, re-checking it first if <code class="docutils literal notranslate"><span class="pre">refresh</span></code> is True.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
 </dd>
@@ -498,7 +503,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.local">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.local"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.local" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Connect to a CDP server running on this machine.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#perda.live.live_analyzer.LiveAnalyzer" title="perda.live.live_analyzer.LiveAnalyzer"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveAnalyzer</span></code></a></span></p>
 </dd>
@@ -515,7 +521,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.plot">
 <span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_secs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_label_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_label_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_legend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">700</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.plot" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Plot recent data for <code class="docutils literal notranslate"><span class="pre">var_1</span></code>, with <code class="docutils literal notranslate"><span class="pre">var_2</span></code> on an optional right y-axis.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></span></p>
 </dd>
@@ -540,7 +547,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.remote">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.remote"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.remote" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Connect to a CDP server at the given host.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#perda.live.live_analyzer.LiveAnalyzer" title="perda.live.live_analyzer.LiveAnalyzer"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveAnalyzer</span></code></a></span></p>
 </dd>
@@ -558,7 +566,8 @@ and exposes a plotting interface analogous to <code class="docutils literal notr
 <dl class="py method">
 <dt class="sig sig-object py" id="perda.live.live_analyzer.LiveAnalyzer.set">
 <span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">access_string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/perda/live/live_analyzer.html#LiveAnalyzer.set"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#perda.live.live_analyzer.LiveAnalyzer.set" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Write a value to a variable.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
 </dd>
